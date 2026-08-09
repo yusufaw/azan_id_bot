@@ -19,6 +19,12 @@ const PRAYER_LABELS = {
     isya: 'Isya'
 };
 
+// Indonesia has no DST, so each IANA zone sits at a fixed UTC offset (minutes).
+const ZONE_LABELS = { 420: 'WIB', 480: 'Wita', 540: 'WIT' };
+function getZoneLabel(tz) {
+    return ZONE_LABELS[moment().tz(tz).utcOffset()] || '';
+}
+
 bot.command('tentang', ctx => {
     ctx.reply("Bot ini masih dalam pengembangan, dukung kami untuk terus mengembangkan bot ini.\nhttps://saweria.co/shellstrop\n\nJika ada saran atau kesulitan silakan hubungi @ucup_aw.\nTerima kasih.", {
         parse_mode: "HTML"
@@ -33,6 +39,7 @@ bot.command('jadwal', ctx => {
             return;
         }
         const currentTimezone = find(currentLocation.latitude, currentLocation.longitude);
+        const zoneLabel = getZoneLabel(currentTimezone[0]);
 
         const currentFormattedDate = moment().tz(currentTimezone[0]).format("yyyy-M-D");
         const currentFormattedDateWithDay = moment().locale("id").tz(currentTimezone[0]).format("dddd, DD MMMM yyyy");
@@ -43,7 +50,7 @@ bot.command('jadwal', ctx => {
                     return age.date === currentFormattedDate
                 })[0].time;
 
-                const formattedMessage = generateFormattedMessage(currentFormattedDateWithDay, currentListTime, currentLocation.city)
+                const formattedMessage = generateFormattedMessage(currentFormattedDateWithDay, currentListTime, currentLocation.city, zoneLabel)
 
                 ctx.reply(formattedMessage, {
                     parse_mode: "HTML",
@@ -184,10 +191,10 @@ function generateSalahSchedule(key, value) {
     return key.toProperCase() + new Array(spaceCount + 1).join(' ') + "- " + value
 }
 
-function generateFormattedMessage(day, time, city) {
+function generateFormattedMessage(day, time, city, zoneLabel) {
     var message = "<b>[Waktu Salat Hari Ini]</b>"
     message += `\n<i>${day}</i>`
-    message += `\n<i>${city}</i>\n`
+    message += `\n<i>${city}${zoneLabel ? ` (${zoneLabel})` : ''}</i>\n`
     message += "<code>"
 
     for (var key in time) {
@@ -228,9 +235,9 @@ function buildNotifKeyboard(location) {
     return rows;
 }
 
-function buildAzanMessage(prayer, time, city, dateWithDay) {
+function buildAzanMessage(prayer, time, city, dateWithDay, zoneLabel) {
     var message = `🕌 <b>Waktu ${PRAYER_LABELS[prayer]} telah tiba</b>`;
-    message += `\n<i>${city} — ${time}</i>`;
+    message += `\n<i>${city} — ${time}${zoneLabel ? ` ${zoneLabel}` : ''}</i>`;
     message += `\n<i>${dateWithDay}</i>`;
     message += `\n\nSelamat menunaikan salat.`;
     return message;
@@ -314,6 +321,7 @@ async function notificationTick() {
                 : [];
 
             const dateWithDay = moment().locale('id').tz(tz).format('dddd, DD MMMM yyyy');
+            const zoneLabel = getZoneLabel(tz);
 
             for (const prayer of NOTIFY_PRAYERS) {
                 if (!location.notifications[prayer]) continue;
@@ -322,7 +330,7 @@ async function notificationTick() {
 
                 const diff = nowMin - hhmmToMinutes(times[prayer]);
                 if (diff >= 0 && diff <= GRACE_MINUTES) {
-                    enqueueSend(location.chat_id, buildAzanMessage(prayer, times[prayer], location.city, dateWithDay));
+                    enqueueSend(location.chat_id, buildAzanMessage(prayer, times[prayer], location.city, dateWithDay, zoneLabel));
                     await LocationsService.markNotified(location.chat_id, today, prayer);
                 }
             }
