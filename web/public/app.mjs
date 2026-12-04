@@ -1,5 +1,6 @@
 import { messages, translate, preferredLanguage } from './i18n.mjs';
 import { PRAYERS, EXTRAS, searchLocations, nextPrayer, localDate, countdown, readPreferences, writePreferences } from './utils.mjs';
+import { pageMetadata, structuredData, cityPath } from './seo.mjs';
 
 const $ = (id) => document.getElementById(id);
 let storage;
@@ -116,8 +117,7 @@ function openSearch() {
 
 function renderLanguage() {
     document.documentElement.lang = language;
-    document.title = t('title');
-    document.querySelector('meta[name="description"]').content = t('description');
+    updateMetadata();
     document.querySelectorAll('[data-i18n]').forEach((element) => { element.textContent = t(element.dataset.i18n); });
     $('language').value = language;
     $('location-search').placeholder = t('searchPlaceholder');
@@ -129,6 +129,19 @@ function renderLanguage() {
     renderStorageNotice();
     if (!$('search-popover').hidden) renderSearch();
     if (schedule && !$('schedule').hidden) renderSchedule();
+}
+
+function updateMetadata() {
+    const metadata = pageMetadata(language, schedule?.location);
+    document.title = metadata.title;
+    document.querySelector('meta[name="description"]').content = metadata.description;
+    document.querySelector('link[rel="canonical"]').href = metadata.url;
+    for (const [attribute, key, value] of [
+        ['property', 'og:title', metadata.title], ['property', 'og:description', metadata.description],
+        ['property', 'og:url', metadata.url], ['property', 'og:locale', metadata.locale],
+        ['name', 'twitter:title', metadata.title], ['name', 'twitter:description', metadata.description],
+    ]) document.querySelector(`meta[${attribute}="${key}"]`).content = value;
+    $('structured-data').textContent = JSON.stringify(structuredData(schedule?.location, language));
 }
 
 function renderPrayerRows(container, names) {
@@ -149,7 +162,12 @@ function renderPrayerRows(container, names) {
 }
 
 function renderSchedule() {
+    updateMetadata();
+    $('page-heading').textContent = pageMetadata(language, schedule.location).heading;
+    const pathname = cityPath(schedule.location);
+    if (window.location.pathname !== pathname) history.replaceState(null, '', pathname);
     $('schedule').hidden = false;
+    $('next-prayer').hidden = false;
     $('empty-state').hidden = true;
     $('city-name').textContent = schedule.location.name;
     $('province-name').textContent = schedule.location.province;
@@ -347,6 +365,14 @@ $('detect-location').addEventListener('click', detectLocation);
 $('retry').addEventListener('click', () => retryAction?.());
 document.addEventListener('visibilitychange', () => { if (!document.hidden) updateClock(); });
 window.addEventListener('focus', updateClock);
+const initialSchedule = $('initial-schedule');
+if (initialSchedule) {
+    schedule = JSON.parse(initialSchedule.textContent);
+    selected = schedule.location;
+    storedLocation = selected;
+    restorePending = false;
+    persist();
+}
 renderLanguage();
 loadLocations();
 setInterval(() => { if (!document.hidden) updateClock(); }, 1000);

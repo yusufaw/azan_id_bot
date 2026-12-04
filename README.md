@@ -116,6 +116,14 @@ Add future languages by adding a dictionary to `web/public/i18n.mjs` (including 
 
 The website API exposes `GET /api/locations`, `GET /api/schedule?province=<id>&city=<id>`, and `POST /api/nearest` with a JSON body containing numeric `latitude` and `longitude`. Schedule responses include today's and tomorrow's times, absolute timestamps, and the selected city's timezone, so countdowns remain correct across midnight, month-end, and year-end.
 
+#### SEO and the production domain
+
+The canonical website origin is **https://salat.yusufaw.me**, configured in `web/public/seo.mjs`. Each city has a permanent URL such as `/jadwal/jawa-barat/kota-bandung`. City pages include the current local date and timetable in their initial HTML, so visitors and crawlers can read the schedule without JavaScript. Search and geolocation update the address to the selected city's URL. Opening a city URL takes priority over an older saved location; the chosen language is still restored.
+
+The homepage links to every city through a province directory. City pages link to other cities in their province and back to the complete directory. `/sitemap.xml` lists the homepage and all 516 city pages; `/robots.txt` advertises it. Pages include unique titles, descriptions, canonical URLs, Open Graph/Twitter previews, and `WebSite`/`WebPage` JSON-LD. The sharing image is `web/public/og-image.png`, with editable source in `web/public/og-image.svg`. API/error responses carry `X-Robots-Tag: noindex`, unknown cities return 404, and unavailable timetable data returns 503 for valid city pages. No alternate-language URLs or `hreflang` tags are declared because the language switch is a saved browser preference on the same URL.
+
+When deploying, route **all** website paths (including `/jadwal/`, `/robots.txt`, and `/sitemap.xml`) through the Node server behind HTTPS. Do not replace city routes with a static `index.html` fallback. Redirect any alternate public domains and HTTP requests to `https://salat.yusufaw.me` at the reverse proxy. After the domain is live, verify ownership in Google Search Console and submit **https://salat.yusufaw.me/sitemap.xml**. These code changes prepare the website for crawling; domain setup, deployment, and Search Console submission are separate steps.
+
 ### First-time server setup
 
 The bot runs on the server under [pm2](https://pm2.keymetrics.io/). Set it up once:

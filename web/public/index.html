@@ -4,8 +4,9 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#173f35">
-  <meta name="description" content="Jadwal salat untuk kota dan kabupaten di Indonesia.">
-  <title>Azan ID — Jadwal salat</title>
+  <meta name="description" content="Cek jadwal salat hari ini di kota dan kabupaten seluruh Indonesia. Lihat waktu Subuh, Dzuhur, Ashar, Maghrib, dan Isya sesuai zona WIB, WITA, atau WIT.">
+  <title>Jadwal Salat Hari Ini di Indonesia | Azan ID</title>
+  <!-- SEO_HEAD -->
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/styles.css">
   <script type="module" src="/app.mjs"></script>
@@ -25,8 +26,8 @@
     <main>
       <section class="introduction" aria-labelledby="page-heading">
         <p class="eyebrow" data-i18n="eyebrow">SEJENAK UNTUK MENDEKAT</p>
-        <h1 id="page-heading" data-i18n="heading">Jaga waktu.
-Tenangkan hati.</h1>
+        <h1 id="page-heading" data-i18n="heading">Jadwal salat
+hari ini.</h1>
         <p class="intro-copy" data-i18n="intro">Temukan waktu salat di kotamu, setiap hari.</p>
 
         <section class="location-picker" aria-labelledby="location-label">
@@ -64,7 +65,7 @@ Tenangkan hati.</h1>
             <button id="change-location" class="text-button" type="button" data-i18n="changeLocation">Ubah lokasi</button>
           </div>
 
-          <section class="next-prayer" aria-labelledby="next-heading">
+          <section id="next-prayer" class="next-prayer" aria-labelledby="next-heading" hidden>
             <div class="hero-orbit" aria-hidden="true"></div>
             <div class="hero-top"><p class="overline" id="next-heading" data-i18n="nextPrayer">SALAT BERIKUTNYA</p><span id="next-day" class="day-label"></span></div>
             <div class="next-main"><h2 id="next-name"></h2><span id="next-time"></span></div>
@@ -94,11 +95,22 @@ Tenangkan hati.</h1>
       </div>
     </section>
 
+    <section class="city-directory" id="locations" aria-labelledby="directory-heading">
+      <h2 id="directory-heading" data-i18n="directoryHeading">Jadwal salat di seluruh Indonesia</h2>
+      <p data-i18n="directoryDescription">Pilih kota atau kabupaten untuk melihat jadwal Subuh, Dzuhur, Ashar, Maghrib, dan Isya hari ini sesuai waktu setempat.</p>
+      <a class="directory-home" href="/#locations" data-i18n="allLocations">Lihat semua kota dan kabupaten</a>
+      <details class="directory-details">
+        <summary data-i18n="browseLocations">Telusuri jadwal berdasarkan provinsi</summary>
+        <!-- LOCATION_DIRECTORY -->
+      </details>
+    </section>
+
     <footer class="site-footer">
       <div><p data-i18n="source">Sumber data: Kemenag melalui dataset waktu-sholat.</p><p data-i18n="dataRange">Data jadwal tersedia untuk 2026–2030.</p></div>
       <a href="https://t.me/azan_id_bot" target="_blank" rel="noopener noreferrer">Telegram <span>@azan_id_bot</span></a>
     </footer>
   </div>
-  <noscript><p class="noscript">Aktifkan JavaScript untuk mencari lokasi dan melihat jadwal salat. Enable JavaScript to search for a location and view prayer times.</p></noscript>
+  <!-- INITIAL_SCHEDULE -->
+  <noscript><p class="noscript">Pilih kota dari daftar provinsi untuk melihat jadwal salat. Aktifkan JavaScript untuk pencarian, deteksi lokasi, dan hitung mundur. Choose a city from the province list to view prayer times; enable JavaScript for search, location detection, and the countdown.</p></noscript>
 </body>
 </html>

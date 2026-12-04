@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <rect width="1200" height="630" fill="#173f35"/>
+  <g fill="none" stroke="#ffffff" stroke-opacity=".12">
+    <circle cx="1150" cy="160" r="270"/>
+    <circle cx="1150" cy="160" r="220"/>
+    <circle cx="1150" cy="160" r="170"/>
+  </g>
+  <g transform="translate(76 60)">
+    <rect width="64" height="64" rx="18" fill="#294f41"/>
+    <path d="M43 43A21 21 0 0 1 27 12a21 21 0 1 0 16 31Z" transform="translate(8.7 -.9)" fill="#e4d4a0"/>
+    <text x="85" y="44" fill="#fff" font-family="Arial,sans-serif" font-size="36" font-weight="600">Azan ID</text>
+  </g>
+  <text x="76" y="254" fill="#fff" font-family="Georgia,serif" font-size="82">Jadwal salat</text>
+  <text x="76" y="350" fill="#e4d4a0" font-family="Georgia,serif" font-size="82">hari ini.</text>
+  <text x="80" y="415" fill="#d0ddcd" font-family="Arial,sans-serif" font-size="27">Subuh · Dzuhur · Ashar · Maghrib · Isya</text>
+  <text x="80" y="460" fill="#d0ddcd" font-family="Arial,sans-serif" font-size="25">Kota dan kabupaten di seluruh Indonesia</text>
+  <path d="M80 516H1120" stroke="#ffffff" stroke-opacity=".2"/>
+  <text x="80" y="564" fill="#e4d4a0" font-family="Arial,sans-serif" font-size="25">salat.yusufaw.me</text>
+  <text x="1120" y="564" fill="#d0ddcd" font-family="Arial,sans-serif" font-size="23" text-anchor="end">WIB · WITA · WIT</text>
+</svg>
