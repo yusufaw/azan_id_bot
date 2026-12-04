@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#173f35">
+  <meta name="description" content="Jadwal salat untuk kota dan kabupaten di Indonesia.">
+  <title>Azan ID — Jadwal salat</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/styles.css">
+  <script type="module" src="/app.mjs"></script>
+</head>
+<body>
+  <div class="page-shell">
+    <header class="site-header">
+      <a href="/" class="brand" aria-label="Azan ID">
+        <span class="brand-mark" aria-hidden="true">☾</span>
+        <span><strong>azan<span class="brand-id">id</span></strong><span class="brand-caption" data-i18n="brandCaption">Jadwal salat Indonesia</span></span>
+      </a>
+      <div class="language-control">
+        <label for="language" data-i18n="language">Bahasa</label>
+        <select id="language"><option value="id" lang="id">Indonesia</option><option value="en" lang="en">English</option></select>
+      </div>
+    </header>
+
+    <main>
+      <section class="introduction" aria-labelledby="page-heading">
+        <p class="eyebrow" data-i18n="eyebrow">SEJENAK UNTUK MENDEKAT</p>
+        <h1 id="page-heading" data-i18n="heading">Jaga waktu.
+Tenangkan hati.</h1>
+        <p class="intro-copy" data-i18n="intro">Temukan waktu salat di kotamu, setiap hari.</p>
+
+        <section class="location-picker" aria-labelledby="location-label">
+          <label id="location-label" for="location-search" data-i18n="locationLabel">Pilih lokasimu</label>
+          <div class="search-wrapper">
+            <span class="search-icon" aria-hidden="true"></span>
+            <input id="location-search" type="search" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="location-results" aria-describedby="search-feedback" autocomplete="off" spellcheck="false" placeholder="Cari kota atau kabupaten…">
+            <div id="search-popover" class="search-popover" hidden>
+              <ul id="location-results" role="listbox" aria-labelledby="location-label"></ul>
+              <p id="search-feedback" role="status"></p>
+            </div>
+          </div>
+          <button id="detect-location" class="location-button" type="button"><span class="locate-icon" aria-hidden="true">⌖</span><span data-i18n="useLocation">Gunakan lokasi saya</span></button>
+          <p class="location-hint" data-i18n="locationHint">Pilih lokasi sekali. Kami akan mengingatnya di browser ini.</p>
+          <p id="location-notice" class="notice" role="status" hidden></p>
+          <p id="storage-notice" class="notice" role="status" hidden></p>
+        </section>
+
+        <div class="small-note"><span aria-hidden="true">◇</span><p data-i18n="privacy">Lokasi perangkat hanya diakses saat kamu memintanya. Kami menyimpan pilihan kota, bukan koordinatmu.</p></div>
+      </section>
+
+      <section class="schedule-column" aria-label="Jadwal salat" id="schedule-column">
+        <div id="request-status" class="request-status" role="status" hidden><span id="request-message"></span><button id="retry" class="text-button" type="button" data-i18n="retry" hidden>Coba lagi</button></div>
+
+        <div id="empty-state" class="empty-state">
+          <div class="empty-orbit" aria-hidden="true"><span>☾</span></div>
+          <h2 data-i18n="emptyTitle">Waktu salat, sesuai lokasimu.</h2>
+          <p data-i18n="emptyText">Cari kotamu atau gunakan lokasi perangkat untuk melihat jadwal hari ini.</p>
+          <span class="coverage" data-i18n="coverage">Tersedia untuk kota dan kabupaten di Indonesia.</span>
+        </div>
+
+        <div id="schedule" hidden>
+          <div class="selected-location">
+            <div><p class="overline" data-i18n="selectedLocation">Lokasi terpilih</p><h2 id="city-name"></h2><p id="province-name"></p></div>
+            <button id="change-location" class="text-button" type="button" data-i18n="changeLocation">Ubah lokasi</button>
+          </div>
+
+          <section class="next-prayer" aria-labelledby="next-heading">
+            <div class="hero-orbit" aria-hidden="true"></div>
+            <div class="hero-top"><p class="overline" id="next-heading" data-i18n="nextPrayer">SALAT BERIKUTNYA</p><span id="next-day" class="day-label"></span></div>
+            <div class="next-main"><h2 id="next-name"></h2><span id="next-time"></span></div>
+            <div class="countdown-section"><p id="countdown-label"></p><div id="countdown" class="countdown" role="timer" aria-live="off"></div></div>
+          </section>
+
+          <section class="daily-schedule" aria-labelledby="daily-heading">
+            <div class="schedule-heading"><h2 id="daily-heading" data-i18n="scheduleTitle">Jadwal hari ini</h2><span id="timezone" class="timezone"></span></div>
+            <p id="schedule-date" class="schedule-date"></p>
+            <dl id="prayer-list" class="prayer-list"></dl>
+            <details id="additional-times"><summary data-i18n="additional">Imsak, terbit &amp; dhuha</summary><dl id="extra-list" class="prayer-list extras"></dl></details>
+            <p class="local-clock"><span data-i18n="localTime">Waktu setempat</span><time id="local-clock"></time></p>
+          </section>
+        </div>
+      </section>
+    </main>
+
+    <section class="telegram-section" aria-labelledby="telegram-heading">
+      <div class="telegram-copy">
+        <h2 id="telegram-heading" data-i18n="telegramTitle">Pakai Telegram? Jadwal salat juga ada di sana.</h2>
+        <p data-i18n="telegramDescription">Lihat jadwal salat sesuai kotamu dan aktifkan pengingat waktu salat langsung di Telegram melalui bot Azan ID.</p>
+        <p class="telegram-instructions" data-i18n="telegramInstructions">Buka bot, pilih kota dengan /pengaturan, lalu kirim /jadwal untuk melihat jadwal hari ini. Gunakan /notifikasi untuk memilih pengingat salat yang ingin kamu terima.</p>
+      </div>
+      <div class="telegram-action">
+        <a class="telegram-button" href="https://t.me/azan_id_bot" target="_blank" rel="noopener noreferrer" data-i18n="telegramButton">Buka bot di Telegram</a>
+        <span>@azan_id_bot</span>
+      </div>
+    </section>
+
+    <footer class="site-footer">
+      <div><p data-i18n="source">Sumber data: Kemenag melalui dataset waktu-sholat.</p><p data-i18n="dataRange">Data jadwal tersedia untuk 2026–2030.</p></div>
+      <a href="https://t.me/azan_id_bot" target="_blank" rel="noopener noreferrer">Telegram <span>@azan_id_bot</span></a>
+    </footer>
+  </div>
+  <noscript><p class="noscript">Aktifkan JavaScript untuk mencari lokasi dan melihat jadwal salat. Enable JavaScript to search for a location and view prayer times.</p></noscript>
+</body>
+</html>

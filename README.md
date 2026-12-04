@@ -78,6 +78,44 @@ docs/prayer-notifications.md # Requirements & design for the azan notification f
 
 ## Deployment
 
+### Website
+
+The website runs independently of the Telegram bot and uses the same bundled prayer dataset. It needs Node.js and the project's existing dependencies; it does not need MongoDB, a Telegram token, or a `.env` file.
+
+```sh
+npm install
+npm run start:web
+```
+
+Open **http://127.0.0.1:3000**. Set `PORT` and `HOST` to override the defaults. Run checks with `npm test`.
+
+The responsive page supports Indonesian and English, city/regency/province search, optional browser geolocation, today's schedule, and a next-prayer countdown. It saves the chosen language and province/city IDs under `azan-id.preferences.v1` in `localStorage`, restoring the current schedule on subsequent visits. Precise device coordinates are sent only to the nearest-city endpoint and are not saved or logged by the application. If browser storage is blocked, the page still works for the current visit.
+
+Location detection runs only when the user presses **Use my location** and grants browser permission. It selects the nearest city in the dataset, displays the approximate distance, and rejects matches farther than 150 km. This is a proximity check, not country-boundary detection; users can always select an Indonesian city manually. Deployed geolocation requires **HTTPS**; browsers also permit development on localhost. Permission denial, unavailable location, and timeouts fall back to manual search.
+
+For production on the existing server, run a separate pm2 process from the repo directory:
+
+```sh
+pm2 start web/server.js --name azan_id_web
+pm2 save
+```
+
+Configure your HTTPS reverse proxy to forward the website domain to `127.0.0.1:3000`. The existing `deploy.sh` restarts only the bot; after deploying website changes, restart `azan_id_web` separately. This implementation does not publish or change the existing server configuration.
+
+Website code:
+
+```text
+web/server.js          # Standalone HTTP server and validated read-only schedule API
+web/public/            # Buildless HTML, CSS, and browser JavaScript modules
+web/public/i18n.mjs    # Translation dictionaries and language fallback
+web/public/utils.mjs   # Search, countdown, date, and preference helpers
+web/test/              # Dataset, timezone, API, and client-logic tests
+```
+
+Add future languages by adding a dictionary to `web/public/i18n.mjs` (including its formatting locale) and a language option to `web/public/index.html`. Missing messages fall back to Indonesian. Location names remain the official dataset names. The bundled schedule data currently covers **2026–2030**; missing dates are shown as unavailable rather than calculated or substituted.
+
+The website API exposes `GET /api/locations`, `GET /api/schedule?province=<id>&city=<id>`, and `POST /api/nearest` with a JSON body containing numeric `latitude` and `longitude`. Schedule responses include today's and tomorrow's times, absolute timestamps, and the selected city's timezone, so countdowns remain correct across midnight, month-end, and year-end.
+
 ### First-time server setup
 
 The bot runs on the server under [pm2](https://pm2.keymetrics.io/). Set it up once:
