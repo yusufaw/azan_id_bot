@@ -50,7 +50,7 @@ docs/prayer-notifications.md # Requirements & design for the azan notification f
 
 ### Prerequisites
 
-- Node.js
+- Node.js 20 or newer
 - A MongoDB instance
 - A Telegram bot token from [@BotFather](https://t.me/BotFather)
 
