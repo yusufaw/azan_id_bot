@@ -5,7 +5,7 @@ const $ = (id) => document.getElementById(id);
 let storage;
 try { storage = window.localStorage; } catch { /* Browsers may block storage entirely. */ }
 const saved = readPreferences(storage);
-let language = preferredLanguage(saved.language, navigator.languages || [navigator.language || 'id']);
+let language = preferredLanguage(saved.language);
 let locations = [];
 let locationsReady = false;
 let selected = null;

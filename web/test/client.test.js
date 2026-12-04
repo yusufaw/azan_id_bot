@@ -41,12 +41,15 @@ test('preferences retain only city IDs and language and tolerate broken storage'
     assert.deepEqual(readPreferences(undefined), { language: null, location: null });
 });
 
-test('translations have equal coverage and support browser and saved language selection', async () => {
+test('translations default to Indonesian and preserve saved language selection', async () => {
     const { messages, preferredLanguage, translate } = await i18n;
     assert.deepEqual(Object.keys(messages.id).sort(), Object.keys(messages.en).sort());
-    assert.equal(preferredLanguage('en', ['id-ID']), 'en');
-    assert.equal(preferredLanguage(null, ['fr-FR', 'en-US']), 'en');
-    assert.equal(preferredLanguage('constructor', ['fr']), 'id');
+    assert.equal(preferredLanguage('en'), 'en');
+    assert.equal(preferredLanguage('id'), 'id');
+    assert.equal(preferredLanguage(null), 'id');
+    assert.equal(preferredLanguage(undefined), 'id');
+    assert.equal(preferredLanguage('fr'), 'id');
+    assert.equal(preferredLanguage('constructor'), 'id');
     assert.equal(translate('en', 'remaining', { prayer: 'Asr' }), 'Until Asr');
     assert.equal(translate('fr', 'next'), 'Berikutnya');
 });

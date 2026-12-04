@@ -89,7 +89,7 @@ npm run start:web
 
 Open **http://127.0.0.1:3000**. Set `PORT` and `HOST` to override the defaults. Run checks with `npm test`.
 
-The responsive page supports Indonesian and English, city/regency/province search, optional browser geolocation, today's schedule, and a next-prayer countdown. It saves the chosen language and province/city IDs under `azan-id.preferences.v1` in `localStorage`, restoring the current schedule on subsequent visits. Precise device coordinates are sent only to the nearest-city endpoint and are not saved or logged by the application. If browser storage is blocked, the page still works for the current visit.
+The responsive page supports Indonesian and English, city/regency/province search, optional browser geolocation, today's schedule, and a next-prayer countdown. Indonesian is the default for first-time visitors regardless of browser language; flag icons identify the language selector. It saves the chosen language and province/city IDs under `azan-id.preferences.v1` in `localStorage`, restoring the current schedule on subsequent visits. Precise device coordinates are sent only to the nearest-city endpoint and are not saved or logged by the application. If browser storage is blocked, the page still works for the current visit.
 
 Location detection runs only when the user presses **Use my location** and grants browser permission. It selects the nearest city in the dataset, displays the approximate distance, and rejects matches farther than 150 km. This is a proximity check, not country-boundary detection; users can always select an Indonesian city manually. Deployed geolocation requires **HTTPS**; browsers also permit development on localhost. Permission denial, unavailable location, and timeouts fall back to manual search.
 

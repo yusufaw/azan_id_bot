@@ -2,7 +2,7 @@
 export const messages = {
     id: {
         locale: 'id-ID', title: 'Azan ID — Jadwal salat', description: 'Jadwal salat untuk kota dan kabupaten di Indonesia.',
-        brandCaption: 'Jadwal salat Indonesia', language: 'Bahasa', eyebrow: 'SEJENAK UNTUK MENDEKAT',
+        brandCaption: 'Jadwal salat Indonesia', language: 'Bahasa / Language', eyebrow: 'SEJENAK UNTUK MENDEKAT',
         heading: 'Jaga waktu.\nTenangkan hati.', intro: 'Temukan waktu salat di kotamu, setiap hari.',
         locationLabel: 'Pilih lokasimu', searchPlaceholder: 'Cari kota atau kabupaten…', searchLabel: 'Cari kota, kabupaten, atau provinsi',
         useLocation: 'Gunakan lokasi saya', locating: 'Mencari lokasimu…', locationHint: 'Pilih lokasi sekali. Kami akan mengingatnya di browser ini.',
@@ -39,7 +39,7 @@ export const messages = {
     },
     en: {
         locale: 'en-GB', title: 'Azan ID — Prayer times', description: 'Daily prayer times for cities and regencies across Indonesia.',
-        brandCaption: 'Prayer times in Indonesia', language: 'Language', eyebrow: 'A MOMENT TO RECONNECT',
+        brandCaption: 'Prayer times in Indonesia', language: 'Language / Bahasa', eyebrow: 'A MOMENT TO RECONNECT',
         heading: 'Make time.\nFind your calm.', intro: 'Find the prayer times for your city, every day.',
         locationLabel: 'Choose your location', searchPlaceholder: 'Search city or regency…', searchLabel: 'Search city, regency, or province',
         useLocation: 'Use my location', locating: 'Finding your location…', locationHint: 'Choose once. We’ll remember your city in this browser.',
@@ -81,11 +81,7 @@ export function translate(language, key, values = {}) {
     return message.replace(/\{(\w+)\}/g, (_, name) => values[name] ?? `{${name}}`);
 }
 
-export function preferredLanguage(saved, browserLanguages = []) {
+export function preferredLanguage(saved) {
     if (Object.hasOwn(messages, saved)) return saved;
-    for (const candidate of browserLanguages) {
-        const language = candidate.toLowerCase().split('-')[0];
-        if (Object.hasOwn(messages, language)) return language;
-    }
     return 'id';
 }
